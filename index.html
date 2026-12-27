@@ -3,198 +3,1215 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BoomShare — Legal &amp; App Info</title>
+    <meta name="theme-color" content="#07090F">
+    <title>BoomShare: Sync Music &amp; Video — Offline Multi-Phone Speaker &amp; Screen Sync</title>
+    <meta name="description" content="Turn every Android phone into one synchronized speaker and screen. Sync music, local videos, and live screen playback over offline Wi-Fi Hotspot — zero internet, zero login, zero lag.">
+    <meta property="og:title" content="BoomShare: Sync Music &amp; Video">
+    <meta property="og:description" content="Sync music, local videos, and live screen playback across multiple Android phones in real time over offline Wi-Fi Hotspot.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://raghav8130.github.io/boomshare-legal/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306E5F5'/%3E%3Cstop offset='100%25' stop-color='%238B5CF6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230D1117'/%3E%3Crect x='14' y='26' width='6' height='12' rx='3' fill='url(%23g)'/%3E%3Crect x='24' y='16' width='6' height='32' rx='3' fill='url(%23g)'/%3E%3Crect x='34' y='21' width='6' height='22' rx='3' fill='url(%23g)'/%3E%3Crect x='44' y='12' width='6' height='40' rx='3' fill='url(%23g)'/%3E%3C/svg%3E">
     <style>
         :root {
-            --bg-color: #0A0A0F;
-            --card-bg: #151322;
-            --text-primary: #FFFFFF;
-            --text-secondary: #9CA3AF;
-            --accent-purple: #8B5CF6;
-            --accent-orange: #FF8C42;
-            --accent-cyan: #06B6D4;
-            --accent-green: #10B981;
-            --border-color: rgba(255, 255, 255, 0.08);
+            --bg: #07090F;
+            --bg-elevated: #0D1117;
+            --surface: rgba(16, 21, 34, 0.72);
+            --surface-strong: rgba(18, 24, 38, 0.9);
+            --border: rgba(255, 255, 255, 0.08);
+            --border-bright: rgba(6, 229, 245, 0.28);
+            --text: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-soft: #CBD5E1;
+            --cyan: #06E5F5;
+            --violet: #8B5CF6;
+            --violet-soft: #A78BFA;
+            --emerald: #10B981;
+            --radius-sm: 10px;
+            --radius-md: 16px;
+            --radius-lg: 22px;
+            --container: 1120px;
+            --nav-height: 70px;
         }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 16px);
+            background-color: var(--bg);
+            color: var(--text);
+            -webkit-text-size-adjust: 100%;
+        }
+
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-primary);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, Helvetica, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
+            overflow-x: hidden;
             min-height: 100vh;
-            padding: 32px 16px;
+            position: relative;
+        }
+
+        /* Ambient audio-wave lighting */
+        .ambient {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+        .ambient::before,
+        .ambient::after {
+            content: '';
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(110px);
+            opacity: 0.34;
+        }
+        .ambient::before {
+            width: 560px;
+            height: 560px;
+            top: -180px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(6, 229, 245, 0.55) 0%, transparent 70%);
+        }
+        .ambient::after {
+            width: 600px;
+            height: 600px;
+            top: 80px;
+            right: -180px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.55) 0%, transparent 70%);
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container);
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sticky Navbar */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            height: var(--nav-height);
+            background: rgba(7, 9, 15, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-inner {
+            height: 100%;
             display: flex;
-            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 800;
+            font-size: 19px;
+            letter-spacing: -0.4px;
+            flex-shrink: 0;
+        }
+
+        .brand svg {
+            width: 34px;
+            height: 34px;
+            display: block;
+        }
+
+        .brand-text span {
+            color: var(--cyan);
+        }
+
+        .nav-links {
+            display: none;
+            align-items: center;
+            gap: 26px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.18s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: var(--cyan);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .menu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            color: var(--text);
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+
+        .menu-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.18);
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: var(--nav-height);
+            left: 0;
+            right: 0;
+            z-index: 49;
+            background: rgba(13, 17, 23, 0.96);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 20px 20px;
+        }
+
+        .mobile-menu.open {
+            display: block;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 4px;
+            color: var(--text-soft);
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .mobile-menu a:last-child {
+            border-bottom: none;
+        }
+
+        .mobile-menu .btn-play-mobile {
+            margin-top: 14px;
+            width: 100%;
             justify-content: center;
         }
-        .container {
-            max-width: 680px;
-            width: 100%;
-            margin: 0 auto;
-        }
-        .hero-card {
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(236, 72, 153, 0.08) 55%, var(--card-bg));
-            border: 1px solid rgba(139, 92, 246, 0.35);
-            border-radius: 22px;
-            padding: 32px 26px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        .badge {
-            display: inline-block;
-            background: rgba(16, 185, 129, 0.16);
-            border: 1px solid rgba(16, 185, 129, 0.45);
-            color: #34D399;
-            font-size: 12px;
-            font-weight: 700;
-            padding: 4px 12px;
-            border-radius: 999px;
-            margin-bottom: 14px;
-            letter-spacing: 0.3px;
-        }
-        h1 {
-            font-size: 34px;
-            font-weight: 800;
-            letter-spacing: -0.6px;
-            margin-bottom: 10px;
-        }
-        .tagline {
-            color: rgba(255, 255, 255, 0.8);
-            font-size: 15.5px;
-            margin-bottom: 14px;
-        }
-        .meta {
-            color: var(--text-secondary);
-            font-size: 13px;
-        }
-        .meta code {
-            color: #C4B5FD;
-            background: rgba(139, 92, 246, 0.14);
-            padding: 2px 7px;
-            border-radius: 6px;
-            font-size: 12.5px;
-        }
-        .links-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 14px;
-            margin-bottom: 20px;
-        }
-        @media (min-width: 560px) {
-            .links-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-        }
-        .link-card {
-            display: block;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 22px 20px;
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
             text-decoration: none;
-            color: var(--text-primary);
-            transition: border-color 0.2s ease, transform 0.2s ease;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+            white-space: nowrap;
         }
-        .link-card:hover {
+
+        .btn:active {
+            transform: translateY(1px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #06D6E8 0%, #7C3AED 100%);
+            color: #FFFFFF;
+            padding: 14px 24px;
+            font-size: 15px;
+            box-shadow: 0 10px 30px rgba(6, 229, 245, 0.2), 0 4px 16px rgba(124, 58, 237, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px rgba(6, 229, 245, 0.28), 0 6px 20px rgba(124, 58, 237, 0.42);
+        }
+
+        .btn-nav {
+            padding: 9px 16px;
+            font-size: 13px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            padding: 14px 22px;
+            font-size: 15px;
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.09);
+            border-color: rgba(255, 255, 255, 0.2);
             transform: translateY(-2px);
         }
-        .link-card.privacy:hover { border-color: rgba(139, 92, 246, 0.65); }
-        .link-card.terms:hover { border-color: rgba(255, 140, 66, 0.65); }
-        .link-card .icon {
-            font-size: 24px;
-            margin-bottom: 10px;
-            display: inline-block;
+
+        /* Hero Section */
+        .hero {
+            padding: 46px 0 64px;
         }
-        .link-card h2 {
-            font-size: 17px;
-            font-weight: 700;
-            margin-bottom: 6px;
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 44px;
+            align-items: center;
         }
-        .link-card p {
-            color: var(--text-secondary);
-            font-size: 13.5px;
-            margin: 0;
+
+        .hero-content {
+            text-align: center;
         }
-        .cta-card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 16px;
-            padding: 18px 20px;
+
+        /* Animated Hero Equalizer */
+        .eq-wrap {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 4px;
+            height: 22px;
+            margin-bottom: 18px;
+            padding: 0 2px;
+        }
+
+        .eq-bar {
+            width: 3.5px;
+            border-radius: 99px;
+            background: linear-gradient(to top, var(--violet), var(--cyan));
+            animation: eqPulse 1.15s ease-in-out infinite;
+            transform-origin: bottom;
+        }
+
+        .eq-bar:nth-child(1) { height: 10px; animation-delay: 0.0s; }
+        .eq-bar:nth-child(2) { height: 18px; animation-delay: 0.14s; }
+        .eq-bar:nth-child(3) { height: 14px; animation-delay: 0.28s; }
+        .eq-bar:nth-child(4) { height: 22px; animation-delay: 0.08s; }
+        .eq-bar:nth-child(5) { height: 16px; animation-delay: 0.36s; }
+        .eq-bar:nth-child(6) { height: 20px; animation-delay: 0.2s; }
+        .eq-bar:nth-child(7) { height: 12px; animation-delay: 0.44s; }
+        .eq-bar:nth-child(8) { height: 19px; animation-delay: 0.1s; }
+        .eq-bar:nth-child(9) { height: 9px; animation-delay: 0.3s; }
+
+        @keyframes eqPulse {
+            0%, 100% { transform: scaleY(0.38); opacity: 0.72; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+
+        .hero h1 {
+            font-size: clamp(2rem, 5.6vw, 3.35rem);
+            font-weight: 850;
+            line-height: 1.12;
+            letter-spacing: -0.03em;
+            color: var(--text);
+            margin-bottom: 18px;
+            max-width: 18ch;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-sub {
+            font-size: clamp(1rem, 2.2vw, 1.12rem);
+            color: var(--text-muted);
+            max-width: 54ch;
+            margin: 0 auto 28px;
+            line-height: 1.65;
+        }
+
+        .hero-cta-group {
             display: flex;
             flex-wrap: wrap;
             gap: 12px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .trust-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 13px;
+            border-radius: 999px;
+            background: rgba(13, 17, 23, 0.85);
+            border: 1px solid var(--border);
+            color: var(--text-soft);
+            font-size: 12.5px;
+            font-weight: 600;
+        }
+
+        .trust-chip svg {
+            width: 14px;
+            height: 14px;
+            color: var(--cyan);
+            flex-shrink: 0;
+        }
+
+        .trust-chip.offline svg {
+            color: var(--emerald);
+        }
+
+        /* Animated Multi-Phone Sync Mockup */
+        .sync-stage {
+            position: relative;
+            width: 100%;
+            max-width: 470px;
+            margin: 0 auto;
+            padding: 26px 14px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(155deg, rgba(16, 22, 36, 0.82), rgba(10, 14, 24, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 28px 64px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+            overflow: hidden;
+        }
+
+        .sync-stage::before {
+            content: '';
+            position: absolute;
+            width: 240px;
+            height: 240px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(circle, rgba(6, 229, 245, 0.2) 0%, rgba(139, 92, 246, 0.1) 45%, transparent 72%);
+            pointer-events: none;
+        }
+
+        .sync-stage-svg {
+            width: 100%;
+            height: auto;
+            display: block;
+            position: relative;
+            z-index: 1;
+        }
+
+        .wave-ring {
+            transform-origin: 220px 150px;
+            animation: waveExpand 2.8s ease-out infinite;
+        }
+
+        .wave-ring.r2 { animation-delay: 0.95s; }
+        .wave-ring.r3 { animation-delay: 1.9s; }
+
+        @keyframes waveExpand {
+            0% { transform: scale(0.45); opacity: 0.72; }
+            100% { transform: scale(1.65); opacity: 0; }
+        }
+
+        .sync-line {
+            stroke-dasharray: 5 7;
+            animation: dashFlow 1.2s linear infinite;
+        }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -24; }
+        }
+
+        .phone-eq {
+            transform-box: fill-box;
+            transform-origin: bottom center;
+            animation: phoneEq 0.95s ease-in-out infinite;
+        }
+        .phone-eq.d1 { animation-delay: 0.0s; }
+        .phone-eq.d2 { animation-delay: 0.18s; }
+        .phone-eq.d3 { animation-delay: 0.34s; }
+        .phone-eq.d4 { animation-delay: 0.12s; }
+
+        @keyframes phoneEq {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .sync-status-bar {
+            position: relative;
+            z-index: 2;
+            margin-top: 12px;
+            display: flex;
             align-items: center;
             justify-content: space-between;
-        }
-        .cta-text {
-            font-size: 13.5px;
-            color: rgba(255, 255, 255, 0.8);
-        }
-        .cta-btn {
-            display: inline-block;
-            background: linear-gradient(135deg, #8B5CF6, #6D28D9);
-            color: #FFFFFF;
-            text-decoration: none;
-            font-size: 13.5px;
-            font-weight: 700;
-            padding: 10px 18px;
+            gap: 8px;
+            padding: 10px 14px;
             border-radius: 12px;
+            background: rgba(7, 9, 15, 0.76);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+            color: var(--text-soft);
         }
-        .footer {
+
+        .sync-status-bar strong {
+            color: var(--cyan);
+            font-weight: 700;
+        }
+
+        .status-tag {
+            color: #34D399;
+            font-weight: 700;
+            font-size: 11.5px;
+            letter-spacing: 0.2px;
+        }
+
+        /* Section headers */
+        .section {
+            padding: 68px 0;
+        }
+
+        .section-header {
             text-align: center;
-            color: var(--text-secondary);
+            max-width: 640px;
+            margin: 0 auto 44px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            color: var(--cyan);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 15.5px;
+        }
+
+        /* Key Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 26px 24px;
+            transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-bright);
+            background: rgba(18, 25, 42, 0.86);
+        }
+
+        .feature-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            background: linear-gradient(135deg, rgba(6, 229, 245, 0.14), rgba(139, 92, 246, 0.2));
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--cyan);
+        }
+
+        .feature-card.violet .feature-icon {
+            color: var(--violet-soft);
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.22), rgba(6, 229, 245, 0.1));
+        }
+
+        .feature-icon svg {
+            width: 23px;
+            height: 23px;
+        }
+
+        .feature-card h3 {
+            font-size: 17.5px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        /* How It Works */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            position: relative;
+        }
+
+        .step-card {
+            background: linear-gradient(160deg, rgba(13, 17, 23, 0.92), rgba(18, 22, 36, 0.72));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 28px 24px;
+            position: relative;
+        }
+
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 11px;
+            font-weight: 800;
+            font-size: 15px;
+            color: #07090F;
+            background: linear-gradient(135deg, var(--cyan), #67E8F9);
+            margin-bottom: 18px;
+        }
+
+        .step-card:nth-child(2) .step-num {
+            background: linear-gradient(135deg, #67E8F9, #A78BFA);
+        }
+
+        .step-card:nth-child(3) .step-num {
+            color: #FFFFFF;
+            background: linear-gradient(135deg, var(--violet), #06B6D4);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.015em;
+        }
+
+        .step-card p {
+            color: var(--text-muted);
+            font-size: 14.5px;
+            line-height: 1.6;
+        }
+
+        /* Bottom CTA Banner */
+        .cta-section {
+            padding: 24px 0 72px;
+        }
+
+        .cta-banner {
+            text-align: center;
+            padding: 46px 24px;
+            border-radius: var(--radius-lg);
+            background: linear-gradient(135deg, rgba(6, 229, 245, 0.12) 0%, rgba(13, 17, 23, 0.94) 48%, rgba(139, 92, 246, 0.18) 100%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+        }
+
+        .cta-banner h2 {
+            font-size: clamp(1.55rem, 3.5vw, 2.2rem);
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            margin-bottom: 12px;
+        }
+
+        .cta-banner p {
+            color: var(--text-soft);
+            font-size: 15px;
+            max-width: 52ch;
+            margin: 0 auto 26px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-elevated);
+            border-top: 1px solid var(--border);
+            padding: 44px 0 34px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 28px;
+            margin-bottom: 28px;
+        }
+
+        .footer-brand p {
+            color: var(--text-muted);
+            font-size: 13.5px;
+            margin-top: 10px;
+            max-width: 34ch;
+        }
+
+        .footer-heading {
             font-size: 12.5px;
-            margin-top: 26px;
-            padding-top: 18px;
-            border-top: 1px solid var(--border-color);
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: var(--text-soft);
+            margin-bottom: 12px;
         }
-        .footer a {
-            color: #A78BFA;
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
             text-decoration: none;
+            font-size: 14px;
+            transition: color 0.18s ease;
         }
-        .footer a:hover {
-            text-decoration: underline;
+
+        .footer-links a:hover {
+            color: var(--cyan);
+        }
+
+        .footer-bottom {
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .footer-bottom code {
+            color: var(--text-soft);
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 12px;
+        }
+
+        /* Responsive Breakpoints */
+        @media (min-width: 640px) {
+            .container {
+                padding: 0 28px;
+            }
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            .footer-grid {
+                grid-template-columns: 1.5fr 1fr 1fr;
+            }
+            .footer-bottom {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+            .btn-nav {
+                display: inline-flex;
+            }
+        }
+
+        @media (min-width: 900px) {
+            .nav-links {
+                display: flex;
+            }
+            .menu-btn,
+            .mobile-menu.open {
+                display: none;
+            }
+            .hero {
+                padding: 68px 0 84px;
+            }
+            .hero-grid {
+                grid-template-columns: 1.12fr 0.88fr;
+                gap: 48px;
+            }
+            .hero-content {
+                text-align: left;
+            }
+            .hero h1 {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            .hero-sub {
+                margin-left: 0;
+                margin-right: 0;
+            }
+            .hero-cta-group,
+            .trust-row {
+                justify-content: flex-start;
+            }
+            .features-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            .steps-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 22px;
+            }
+            .cta-banner {
+                padding: 58px 40px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            .eq-bar,
+            .wave-ring,
+            .sync-line,
+            .phone-eq {
+                animation: none !important;
+            }
+            .feature-card,
+            .btn {
+                transition: none !important;
+            }
         }
     </style>
 </head>
 <body>
-    <main class="container">
-        <section class="hero-card">
-            <span class="badge">Offline Local Sync • Android</span>
-            <h1>BoomShare</h1>
-            <p class="tagline">Sync live music, Bluetooth speakers &amp; screen/video across nearby phones — offline with zero lag.</p>
-            <div class="meta">
-                Package ID: <code>com.boomshare.boomshare</code> &bull; Developer: <strong>NP Digital Labs</strong>
+    <div class="ambient" aria-hidden="true"></div>
+
+    <!-- Sticky Top Navbar -->
+    <header class="navbar" id="top">
+        <div class="container nav-inner">
+            <a class="brand" href="#top" id="nav-brand-link" aria-label="BoomShare Home">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <linearGradient id="logoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#06E5F5"/>
+                            <stop offset="100%" stop-color="#8B5CF6"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="40" height="40" rx="11" fill="#101522" stroke="url(#logoGrad)" stroke-width="1.5"/>
+                    <rect x="8.5" y="16" width="4" height="8" rx="2" fill="url(#logoGrad)"/>
+                    <rect x="15" y="10" width="4" height="20" rx="2" fill="url(#logoGrad)"/>
+                    <rect x="21.5" y="13" width="4" height="14" rx="2" fill="url(#logoGrad)"/>
+                    <rect x="28" y="8" width="4" height="24" rx="2" fill="url(#logoGrad)"/>
+                </svg>
+                <span class="brand-text">Boom<span>Share</span></span>
+            </a>
+
+            <nav aria-label="Primary">
+                <ul class="nav-links">
+                    <li><a href="#features" id="nav-features">Features</a></li>
+                    <li><a href="#how-it-works" id="nav-how-it-works">How It Works</a></li>
+                    <li><a href="privacy-policy.html" id="nav-privacy">Privacy</a></li>
+                    <li><a href="terms.html" id="nav-terms">Terms</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <a class="btn btn-primary btn-nav" id="nav-play-cta" href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.434V3.248c0-.54.222-1.057.609-1.434zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                    </svg>
+                    Get on Google Play
+                </a>
+                <button class="menu-btn" id="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="7" x2="20" y2="7"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="17" x2="20" y2="17"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-menu" id="mobile-menu" aria-label="Mobile Navigation">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="terms.html">Terms &amp; Conditions</a>
+        <a class="btn btn-primary btn-play-mobile" href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.434V3.248c0-.54.222-1.057.609-1.434zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+            </svg>
+            Get on Google Play
+        </a>
+    </div>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="eq-wrap" aria-hidden="true">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+
+                    <h1 id="hero-title">Turn Every Phone Into One Synchronized Speaker &amp; Screen</h1>
+
+                    <p class="hero-sub">Sync music, local videos, and live screen playback across multiple Android phones in real time over offline Wi-Fi Hotspot — zero internet, zero login, zero lag.</p>
+
+                    <div class="hero-cta-group">
+                        <a class="btn btn-primary" id="hero-download-cta" href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.434V3.248c0-.54.222-1.057.609-1.434zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                            </svg>
+                            Download on Google Play
+                        </a>
+                        <a class="btn btn-secondary" id="hero-how-cta" href="#how-it-works">See How It Works</a>
+                    </div>
+
+                    <div class="trust-row" aria-label="Key Guarantees">
+                        <span class="trust-chip offline">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                            100% Offline • No Internet Required
+                        </span>
+                        <span class="trust-chip">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                            </svg>
+                            Zero Login &bull; Zero Lag
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Animated Multi-Phone Sync Mockup -->
+                <div class="sync-stage" role="img" aria-label="Animated diagram showing a Host Android phone broadcasting synchronized audio and video waves to three nearby Guest phones over offline Wi-Fi Hotspot">
+                    <svg class="sync-stage-svg" viewBox="0 0 440 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="hostScreen" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#06E5F5"/>
+                                <stop offset="100%" stop-color="#7C3AED"/>
+                            </linearGradient>
+                            <linearGradient id="beamCyan" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#06E5F5" stop-opacity="0.95"/>
+                                <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.65"/>
+                            </linearGradient>
+                            <linearGradient id="phoneBody" x1="0" y1="0" x2="0" y2="1">
+                                <stop offset="0%" stop-color="#1E293B"/>
+                                <stop offset="100%" stop-color="#0F172A"/>
+                            </linearGradient>
+                        </defs>
+
+                        <!-- Expanding Audio Sync Rings -->
+                        <circle class="wave-ring" cx="220" cy="150" r="68" stroke="#06E5F5" stroke-width="1.5" stroke-opacity="0.65"/>
+                        <circle class="wave-ring r2" cx="220" cy="150" r="68" stroke="#8B5CF6" stroke-width="1.5" stroke-opacity="0.6"/>
+                        <circle class="wave-ring r3" cx="220" cy="150" r="68" stroke="#06E5F5" stroke-width="1.2" stroke-opacity="0.5"/>
+
+                        <!-- Animated Sync Links Host -> Guests -->
+                        <line class="sync-line" x1="184" y1="126" x2="90" y2="86" stroke="url(#beamCyan)" stroke-width="2.2" stroke-linecap="round"/>
+                        <line class="sync-line" x1="256" y1="126" x2="350" y2="86" stroke="url(#beamCyan)" stroke-width="2.2" stroke-linecap="round"/>
+                        <line class="sync-line" x1="220" y1="210" x2="220" y2="236" stroke="url(#beamCyan)" stroke-width="2.2" stroke-linecap="round"/>
+                        <line class="sync-line" x1="90" y1="124" x2="180" y2="250" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+                        <line class="sync-line" x1="350" y1="124" x2="260" y2="250" stroke="#8B5CF6" stroke-opacity="0.45" stroke-width="1.4" stroke-linecap="round"/>
+
+                        <!-- Guest Phone 1 (Top Left) -->
+                        <g transform="translate(36, 34)">
+                            <rect width="74" height="114" rx="14" fill="url(#phoneBody)" stroke="rgba(6,229,245,0.55)" stroke-width="1.6"/>
+                            <rect x="7" y="10" width="60" height="86" rx="8" fill="#0B1220"/>
+                            <text x="37" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">GUEST 1</text>
+                            <rect class="phone-eq d1" x="21" y="42" width="5" height="24" rx="2.5" fill="#06E5F5"/>
+                            <rect class="phone-eq d2" x="30" y="36" width="5" height="30" rx="2.5" fill="#67E8F9"/>
+                            <rect class="phone-eq d3" x="39" y="40" width="5" height="26" rx="2.5" fill="#A78BFA"/>
+                            <rect class="phone-eq d4" x="48" y="46" width="5" height="20" rx="2.5" fill="#8B5CF6"/>
+                            <rect x="17" y="76" width="40" height="11" rx="5.5" fill="rgba(16,185,129,0.2)"/>
+                            <text x="37" y="84.5" text-anchor="middle" fill="#34D399" font-size="7" font-weight="700" font-family="system-ui, sans-serif">IN SYNC</text>
+                            <circle cx="37" cy="105" r="2.5" fill="rgba(255,255,255,0.22)"/>
+                        </g>
+
+                        <!-- Guest Phone 2 (Top Right) -->
+                        <g transform="translate(330, 34)">
+                            <rect width="74" height="114" rx="14" fill="url(#phoneBody)" stroke="rgba(139,92,246,0.65)" stroke-width="1.6"/>
+                            <rect x="7" y="10" width="60" height="86" rx="8" fill="#0B1220"/>
+                            <text x="37" y="28" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="700" font-family="system-ui, sans-serif">GUEST 2</text>
+                            <rect x="15" y="38" width="44" height="28" rx="5" fill="rgba(139,92,246,0.2)" stroke="#8B5CF6" stroke-width="1"/>
+                            <polygon points="33,46 33,58 43,52" fill="#06E5F5"/>
+                            <rect x="17" y="76" width="40" height="11" rx="5.5" fill="rgba(6,229,245,0.16)"/>
+                            <text x="37" y="84.5" text-anchor="middle" fill="#67E8F9" font-size="7" font-weight="700" font-family="system-ui, sans-serif">LIVE VIDEO</text>
+                            <circle cx="37" cy="105" r="2.5" fill="rgba(255,255,255,0.22)"/>
+                        </g>
+
+                        <!-- Guest Phone 3 (Bottom Center) -->
+                        <g transform="translate(172, 232)">
+                            <rect width="96" height="58" rx="12" fill="url(#phoneBody)" stroke="rgba(6,229,245,0.48)" stroke-width="1.5"/>
+                            <rect x="7" y="7" width="82" height="44" rx="7" fill="#0B1220"/>
+                            <text x="48" y="22" text-anchor="middle" fill="#94A3B8" font-size="8" font-weight="700" font-family="system-ui, sans-serif">GUEST 3 &bull; RELAY</text>
+                            <rect class="phone-eq d3" x="28" y="28" width="5" height="15" rx="2.5" fill="#06E5F5"/>
+                            <rect class="phone-eq d1" x="37" y="26" width="5" height="17" rx="2.5" fill="#67E8F9"/>
+                            <rect class="phone-eq d4" x="46" y="29" width="5" height="14" rx="2.5" fill="#A78BFA"/>
+                            <rect class="phone-eq d2" x="55" y="25" width="5" height="18" rx="2.5" fill="#8B5CF6"/>
+                            <rect class="phone-eq d3" x="64" y="30" width="5" height="13" rx="2.5" fill="#06E5F5"/>
+                        </g>
+
+                        <!-- Central Host Phone -->
+                        <g transform="translate(174, 72)">
+                            <rect width="92" height="140" rx="18" fill="url(#phoneBody)" stroke="url(#hostScreen)" stroke-width="2.4"/>
+                            <rect x="8" y="12" width="76" height="106" rx="10" fill="url(#hostScreen)"/>
+                            <rect x="33" y="5" width="26" height="3.5" rx="1.75" fill="rgba(255,255,255,0.28)"/>
+                            <text x="46" y="34" text-anchor="middle" fill="#07090F" font-size="9" font-weight="800" letter-spacing="0.6" font-family="system-ui, sans-serif">HOST</text>
+                            <circle cx="46" cy="64" r="20" fill="rgba(7,9,15,0.28)"/>
+                            <rect class="phone-eq d1" x="35" y="55" width="4.5" height="18" rx="2.25" fill="#FFFFFF"/>
+                            <rect class="phone-eq d2" x="43.5" y="49" width="4.5" height="24" rx="2.25" fill="#FFFFFF"/>
+                            <rect class="phone-eq d3" x="52" y="53" width="4.5" height="20" rx="2.25" fill="#FFFFFF"/>
+                            <rect x="18" y="94" width="56" height="14" rx="7" fill="rgba(7,9,15,0.42)"/>
+                            <text x="46" y="103.5" text-anchor="middle" fill="#FFFFFF" font-size="7.2" font-weight="700" font-family="system-ui, sans-serif">OFFLINE HOTSPOT</text>
+                            <circle cx="46" cy="128" r="3" fill="rgba(255,255,255,0.32)"/>
+                        </g>
+                    </svg>
+
+                    <div class="sync-status-bar">
+                        <span><strong>Local Wi-Fi Sync</strong> &bull; Audio + Video</span>
+                        <span class="status-tag">0 MB DATA USED</span>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="links-grid" aria-label="Legal Documents">
-            <a class="link-card privacy" href="privacy-policy.html">
-                <span class="icon">🛡️</span>
-                <h2>Privacy Policy</h2>
-                <p>Offline local Wi-Fi/hotspot processing, zero cloud upload, local storage, AdMob &amp; Play Billing disclosures.</p>
-            </a>
-            <a class="link-card terms" href="terms.html">
-                <span class="icon">📜</span>
-                <h2>Terms &amp; Conditions</h2>
-                <p>Acceptable personal &amp; party use, media content responsibility, and BoomShare Pro purchase terms.</p>
-            </a>
-        </section>
+        <!-- Key Features Grid -->
+        <section class="section" id="features" aria-labelledby="features-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">Built For Real-World Sync</span>
+                    <h2 id="features-heading">Everything You Need for Lag-Free Group Playback</h2>
+                    <p>Engineered to work directly between nearby Android phones without relying on Wi-Fi routers, mobile data, or cloud servers.</p>
+                </div>
 
-        <section class="cta-card">
-            <div class="cta-text">
-                Support: <a href="mailto:boomshare.app.support@gmail.com" style="color:#A78BFA;">boomshare.app.support@gmail.com</a>
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M9 18V5l12-2v13"/>
+                                <circle cx="6" cy="18" r="3"/>
+                                <circle cx="18" cy="16" r="3"/>
+                            </svg>
+                        </div>
+                        <h3>Millisecond Audio Sync</h3>
+                        <p>Multi-phone party speaker mode with drift-free clock alignment.</p>
+                    </article>
+
+                    <article class="feature-card violet">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="14" rx="2"/>
+                                <polygon points="10 8 15 11 10 14 10 8" fill="currentColor" stroke="none"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                            </svg>
+                        </div>
+                        <h3>Live Video &amp; Screen Sync</h3>
+                        <p>Watch videos and social clips together across nearby screens in real time.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+                                <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+                                <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+                                <circle cx="12" cy="20" r="1" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>100% Offline Wi-Fi Hotspot</h3>
+                        <p>Works anywhere (road trips, camping, parties) with zero mobile data or router needed.</p>
+                    </article>
+
+                    <article class="feature-card violet">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="5" r="2.5"/>
+                                <circle cx="5" cy="19" r="2.5"/>
+                                <circle cx="19" cy="19" r="2.5"/>
+                                <path d="M10.7 7.2 6.3 16.8"/>
+                                <path d="M13.3 7.2 17.7 16.8"/>
+                                <line x1="7.5" y1="19" x2="16.5" y2="19"/>
+                            </svg>
+                        </div>
+                        <h3>Mesh Tree Relay</h3>
+                        <p>Extend range effortlessly as guests relay streams to more nearby phones.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="11" width="18" height="10" rx="2"/>
+                                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                                <circle cx="12" cy="16" r="1" fill="currentColor"/>
+                            </svg>
+                        </div>
+                        <h3>Zero Login &amp; Private</h3>
+                        <p>No accounts, no cloud uploads; everything stays strictly on your local network.</p>
+                    </article>
+
+                    <article class="feature-card violet">
+                        <div class="feature-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 21h2M21 14v2"/>
+                            </svg>
+                        </div>
+                        <h3>Instant QR / Auto Discovery</h3>
+                        <p>Join a room in seconds without typing IP addresses.</p>
+                    </article>
+                </div>
             </div>
-            <a class="cta-btn" href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
         </section>
 
-        <footer class="footer">
-            &copy; 2026 BoomShare &bull; NP Digital Labs &bull;
-            <a href="privacy-policy.html">Privacy Policy</a> &bull;
-            <a href="terms.html">Terms</a> &bull;
-            <a href="app-ads.txt">app-ads.txt</a>
-        </footer>
+        <!-- How It Works -->
+        <section class="section" id="how-it-works" aria-labelledby="how-heading">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-eyebrow">How It Works</span>
+                    <h2 id="how-heading">Start a Synchronized Party in 3 Simple Steps</h2>
+                    <p>No pairing headaches, no sign-up forms, no cables. Just open BoomShare on two or more Android phones.</p>
+                </div>
+
+                <div class="steps-grid">
+                    <article class="step-card">
+                        <div class="step-num" aria-hidden="true">1</div>
+                        <h3>Host Starts a Room</h3>
+                        <p>Host starts a room &amp; picks music, video, or screen sync. BoomShare creates a temporary offline local hotspot automatically.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-num" aria-hidden="true">2</div>
+                        <h3>Friends Join in One Tap</h3>
+                        <p>Friends connect to the local hotspot &amp; join with one tap through instant nearby discovery — no IP addresses or passwords to type.</p>
+                    </article>
+
+                    <article class="step-card">
+                        <div class="step-num" aria-hidden="true">3</div>
+                        <h3>Play Together in Sync</h3>
+                        <p>Enjoy perfectly synchronized sound and video across all devices — ideal for road trips, camping, house parties, and watch nights.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Conversion CTA -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <div class="container">
+                <div class="cta-banner">
+                    <h2 id="cta-heading">Ready to Sync Every Phone Around You?</h2>
+                    <p>Bring two or more Android phones together and experience louder multi-phone audio and real-time offline video sync anywhere.</p>
+                    <a class="btn btn-primary" id="bottom-download-cta" href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M3.609 1.814L13.792 12 3.61 22.186a1.99 1.99 0 0 1-.61-1.434V3.248c0-.54.222-1.057.609-1.434zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.199l2.807 1.626a1 1 0 0 1 0 1.732l-2.807 1.626L15.206 12l2.492-2.492zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/>
+                        </svg>
+                        Download on Google Play
+                    </a>
+                </div>
+            </div>
+        </section>
     </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a class="brand" href="#top" aria-label="BoomShare Home">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <defs>
+                                <linearGradient id="logoGradFooter" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#06E5F5"/>
+                                    <stop offset="100%" stop-color="#8B5CF6"/>
+                                </linearGradient>
+                            </defs>
+                            <rect width="40" height="40" rx="11" fill="#07090F" stroke="url(#logoGradFooter)" stroke-width="1.5"/>
+                            <rect x="8.5" y="16" width="4" height="8" rx="2" fill="url(#logoGradFooter)"/>
+                            <rect x="15" y="10" width="4" height="20" rx="2" fill="url(#logoGradFooter)"/>
+                            <rect x="21.5" y="13" width="4" height="14" rx="2" fill="url(#logoGradFooter)"/>
+                            <rect x="28" y="8" width="4" height="24" rx="2" fill="url(#logoGradFooter)"/>
+                        </svg>
+                        <span class="brand-text">Boom<span>Share</span></span>
+                    </a>
+                    <p>Sync live music, local videos, and screen playback across nearby Android phones over offline Wi-Fi Hotspot.</p>
+                </div>
+
+                <div>
+                    <div class="footer-heading">Legal</div>
+                    <ul class="footer-links">
+                        <li><a href="privacy-policy.html" id="footer-privacy">Privacy Policy</a></li>
+                        <li><a href="terms.html" id="footer-terms">Terms &amp; Conditions</a></li>
+                        <li><a href="app-ads.txt" id="footer-app-ads">app-ads.txt</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <div class="footer-heading">Developer &amp; Support</div>
+                    <ul class="footer-links">
+                        <li>NP Digital Labs</li>
+                        <li><a href="mailto:boomshare.app.support@gmail.com" id="footer-support-email">boomshare.app.support@gmail.com</a></li>
+                        <li><a href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer" id="footer-play-link">Google Play Store</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 BoomShare &bull; Developed by <strong>NP Digital Labs</strong></span>
+                <span>Package ID: <code>com.boomshare.boomshare</code></span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('mobile-menu-toggle');
+            var menu = document.getElementById('mobile-menu');
+            if (!toggle || !menu) return;
+
+            toggle.addEventListener('click', function () {
+                var isOpen = menu.classList.toggle('open');
+                toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+
+            menu.querySelectorAll('a').forEach(function (link) {
+                link.addEventListener('click', function () {
+                    menu.classList.remove('open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
