@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoomShare — Legal &amp; App Info</title>
+    <style>
+        :root {
+            --bg-color: #0A0A0F;
+            --card-bg: #151322;
+            --text-primary: #FFFFFF;
+            --text-secondary: #9CA3AF;
+            --accent-purple: #8B5CF6;
+            --accent-orange: #FF8C42;
+            --accent-cyan: #06B6D4;
+            --accent-green: #10B981;
+            --border-color: rgba(255, 255, 255, 0.08);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 32px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .container {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .hero-card {
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.18), rgba(236, 72, 153, 0.08) 55%, var(--card-bg));
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 22px;
+            padding: 32px 26px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .badge {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.16);
+            border: 1px solid rgba(16, 185, 129, 0.45);
+            color: #34D399;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 14px;
+            letter-spacing: 0.3px;
+        }
+        h1 {
+            font-size: 34px;
+            font-weight: 800;
+            letter-spacing: -0.6px;
+            margin-bottom: 10px;
+        }
+        .tagline {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 15.5px;
+            margin-bottom: 14px;
+        }
+        .meta {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+        .meta code {
+            color: #C4B5FD;
+            background: rgba(139, 92, 246, 0.14);
+            padding: 2px 7px;
+            border-radius: 6px;
+            font-size: 12.5px;
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 20px;
+        }
+        @media (min-width: 560px) {
+            .links-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+        .link-card {
+            display: block;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 22px 20px;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .link-card:hover {
+            transform: translateY(-2px);
+        }
+        .link-card.privacy:hover { border-color: rgba(139, 92, 246, 0.65); }
+        .link-card.terms:hover { border-color: rgba(255, 140, 66, 0.65); }
+        .link-card .icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+            display: inline-block;
+        }
+        .link-card h2 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .link-card p {
+            color: var(--text-secondary);
+            font-size: 13.5px;
+            margin: 0;
+        }
+        .cta-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .cta-text {
+            font-size: 13.5px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+            color: #FFFFFF;
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 12px;
+        }
+        .footer {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 12.5px;
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+        }
+        .footer a {
+            color: #A78BFA;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <main class="container">
+        <section class="hero-card">
+            <span class="badge">Offline Local Sync • Android</span>
+            <h1>BoomShare</h1>
+            <p class="tagline">Sync live music, Bluetooth speakers &amp; screen/video across nearby phones — offline with zero lag.</p>
+            <div class="meta">
+                Package ID: <code>com.boomshare.boomshare</code> &bull; Developer: <strong>NP Digital Labs</strong>
+            </div>
+        </section>
+
+        <section class="links-grid" aria-label="Legal Documents">
+            <a class="link-card privacy" href="privacy-policy.html">
+                <span class="icon">🛡️</span>
+                <h2>Privacy Policy</h2>
+                <p>Offline local Wi-Fi/hotspot processing, zero cloud upload, local storage, AdMob &amp; Play Billing disclosures.</p>
+            </a>
+            <a class="link-card terms" href="terms.html">
+                <span class="icon">📜</span>
+                <h2>Terms &amp; Conditions</h2>
+                <p>Acceptable personal &amp; party use, media content responsibility, and BoomShare Pro purchase terms.</p>
+            </a>
+        </section>
+
+        <section class="cta-card">
+            <div class="cta-text">
+                Support: <a href="mailto:boomshare.app.support@gmail.com" style="color:#A78BFA;">boomshare.app.support@gmail.com</a>
+            </div>
+            <a class="cta-btn" href="https://play.google.com/store/apps/details?id=com.boomshare.boomshare" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+        </section>
+
+        <footer class="footer">
+            &copy; 2026 BoomShare &bull; NP Digital Labs &bull;
+            <a href="privacy-policy.html">Privacy Policy</a> &bull;
+            <a href="terms.html">Terms</a> &bull;
+            <a href="app-ads.txt">app-ads.txt</a>
+        </footer>
+    </main>
+</body>
+</html>
