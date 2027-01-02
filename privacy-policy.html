@@ -127,18 +127,18 @@
 
         <header class="header-card">
             <span class="badge">Google Play Compliant</span>
-            <div class="date">Last Updated: December 26, 2026</div>
+            <div class="date">Last Updated: January 1, 2027</div>
             <h1>BoomShare Privacy Policy</h1>
             <div class="subtitle">
                 Application: <strong>BoomShare</strong> &bull; Package ID: <code>com.boomshare.boomshare</code><br>
-                Developer: <strong>NP Digital Labs</strong>
+                Developer: <strong>NP Digital Labs</strong> &bull; 100% Local &amp; Offline Party Sync
             </div>
         </header>
 
         <section class="section-card">
-            <h2><span>🛡️</span> 1. Overview &amp; Offline-First Philosophy</h2>
-            <p>BoomShare is an offline-first, local peer-to-peer audio and live video/screen synchronization application that allows nearby Android devices to play music and watch synchronized video together without user accounts, routers, or cloud media servers.</p>
-            <p>We follow strict data minimization: BoomShare does <strong>not</strong> operate backend user-data servers, does <strong>not</strong> upload your audio, screen, or video to the cloud, and does <strong>not</strong> sell your personal information.</p>
+            <h2><span>🛡️</span> 1. 100% Local &amp; Offline Architecture</h2>
+            <p>BoomShare (by NP Digital Labs) is an offline-first, local peer-to-peer audio and live video/screen synchronization application that allows nearby Android devices to play music and watch synchronized video together without user accounts, routers, or cloud media servers.</p>
+            <p>We follow strict data minimization: BoomShare has <strong>no accounts</strong>, <strong>no cloud servers</strong>, and <strong>no personal data stored or transmitted externally</strong>. All audio streaming, live video sync, Beat Torch detection, DJ Mic voice broadcast, and Party Freeze Game control packets remain strictly within your local device and short-range Wi-Fi Hotspot connection.</p>
         </section>
 
         <section class="section-card">
@@ -146,20 +146,20 @@
             <p>BoomShare does not collect, store, or transmit your name, contacts, photos, messages, call logs, or personal files to external servers operated by us.</p>
             <ul>
                 <li><strong>Local Network &amp; Hotspot Credentials:</strong> When hosting a party, Android generates temporary Local-Only Hotspot credentials (SSID and temporary password). BoomShare shares these locally via Bluetooth Low Energy (BLE) so nearby BoomShare devices can discover and connect automatically. These temporary credentials are discarded when the party stops.</li>
-                <li><strong>Live Audio Streaming (Classic Audio Mode):</strong> Internal device media audio is captured in volatile memory (RAM) only after explicit user consent and streamed directly over the local Wi-Fi hotspot (UDP) to connected guest devices. Ambient room microphones are not recorded, and audio is never saved to disk or uploaded to the cloud.</li>
-                <li><strong>Live Video &amp; Screen Sync (Live Video Party Mode):</strong> With explicit Android screen-capture consent, video frames and synchronized audio are encoded in volatile RAM and streamed directly over the local Wi-Fi hotspot (TCP/UDP) to connected guests. Streams are never recorded to permanent storage or sent to any cloud server.</li>
+                <li><strong>Live Audio &amp; Video Streaming:</strong> With explicit Android consent (MediaProjection), media audio and selected screen/video frames are processed in volatile RAM and streamed directly over the local Wi-Fi hotspot to connected guest devices. Nothing is recorded to permanent storage or sent to any cloud server.</li>
                 <li><strong>Local Device Storage Only:</strong> App settings and preferences (such as onboarding state, notification toggle, Pro entitlement cache, and in-app review cooldown timestamp) are stored strictly on your device using Android <code>SharedPreferences</code>.</li>
                 <li><strong>DRM-Protected Content Notice:</strong> Apps with OS-level DRM protection (such as Netflix, Prime Video, or Disney+ Hotstar) may block audio/screen capture on Android, resulting in a black screen or silence on guest devices. BoomShare respects and cannot bypass these restrictions.</li>
             </ul>
         </section>
 
         <section class="section-card">
-            <h2><span>⚙️</span> 3. Permissions &amp; Why They Are Needed</h2>
+            <h2><span>⚙️</span> 3. Permissions &amp; Feature Disclosures</h2>
             <ul>
-                <li><strong>Location (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>):</strong> Required by Android to start Local-Only Wi-Fi Hotspots and scan for nearby BLE broadcasts. BoomShare does <strong>not</strong> track, record, or transmit your GPS location.</li>
-                <li><strong>Bluetooth &amp; Nearby Wi-Fi Devices:</strong> Used exclusively to advertise active parties and discover nearby BoomShare hosts offline.</li>
-                <li><strong>Audio &amp; Screen Capture (<code>RECORD_AUDIO</code>, MediaProjection):</strong> Required by Android solely for live local party streaming after explicit user approval.</li>
-                <li><strong>Foreground Service &amp; Notifications:</strong> Used to keep active local playback and streaming running reliably with persistent stop/leave controls.</li>
+                <li><strong>Microphone (<code>RECORD_AUDIO</code>):</strong> Used strictly in real time for local on-device <strong>Beat Torch</strong> beat detection, Android's internal playback capture API, and live local Wi-Fi <strong>DJ Mic</strong> voice broadcast to connected party peers. Audio is <strong>never</strong> recorded, saved to disk, or sent to any server.</li>
+                <li><strong>Display Over Other Apps (<code>SYSTEM_ALERT_WINDOW</code>):</strong> Strictly optional. Used exclusively to show the user-initiated <strong>Floating DJ Bubble</strong> (Beat Torch, DJ Mic, Party Freeze Game) over media apps such as YouTube &amp; Reels. It <strong>never</strong> reads or captures screen content from other apps.</li>
+                <li><strong>Camera / Flashlight (<code>CAMERA</code> / Torch):</strong> Used only to blink the rear LED flashlight in sync with live music beats. BoomShare does <strong>not</strong> take photos or record camera video.</li>
+                <li><strong>Local Wi-Fi Hotspot, Nearby Devices &amp; Bluetooth LE (<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>, <code>NEARBY_WIFI_DEVICES</code>, <code>BLUETOOTH_*</code>):</strong> Used solely for peer-to-peer local discovery and audio/video sync. Your GPS location is <strong>never</strong> tracked, recorded, or transmitted.</li>
+                <li><strong>Foreground Service &amp; Notifications:</strong> Used to keep active local streaming, Beat Torch, and quick stop/leave controls running reliably.</li>
             </ul>
         </section>
 
@@ -167,16 +167,15 @@
             <h2><span>🤝</span> 4. Third-Party Services &amp; Data Safety Disclosures</h2>
             <p>While all BoomShare party media stays strictly offline between nearby phones, the following official third-party SDKs operate when internet access is available:</p>
             <ul>
-                <li><strong>Google AdMob (Advertising):</strong> The free version displays ads powered by Google AdMob. AdMob may process the Google Advertising ID (GAID), device diagnostics, approximate IP address, and ad interaction data in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
                 <li><strong>Google Play Billing (In-App Purchases):</strong> Upgrades to <strong>BoomShare Pro</strong> (<code>boomshare_lifetime</code>) are processed securely by Google Play. BoomShare never receives, accesses, or stores credit/debit card, UPI, or banking information.</li>
-                <li><strong>Google Play In-App Review:</strong> After qualifying completed sessions, BoomShare may invoke Google Play's native in-app review dialog. Review submission and rating data are handled directly by Google Play.</li>
-                <li><strong>Google Fonts:</strong> Font assets may be fetched over HTTPS when online.</li>
+                <li><strong>Google AdMob (Advertising):</strong> Free versions may display ads powered by Google AdMob. AdMob may process the Google Advertising ID (GAID), device diagnostics, approximate IP address, and ad interaction data in accordance with <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google's Privacy Policy</a>.</li>
+                <li><strong>Google Play In-App Review &amp; Google Fonts:</strong> Handled securely by Google services when online.</li>
             </ul>
         </section>
 
         <section class="section-card">
             <h2><span>💳</span> 5. Purchases, Restore &amp; Refunds</h2>
-            <p><strong>BoomShare Pro</strong> is offered as a one-time, non-consumable lifetime in-app purchase (Product ID: <code>boomshare_lifetime</code>) via Google Play Billing — with <strong>no recurring subscription charges</strong>.</p>
+            <p><strong>BoomShare Pro</strong> is offered as a one-time, non-consumable lifetime in-app purchase (Product ID: <code>boomshare_lifetime</code>) via Google Play Billing — with <strong>no recurring subscription charges</strong>. Pro unlocks unlimited connected phones, HD 720p live video, full offline / Flight Mode operation, and an ad-free experience.</p>
             <ul>
                 <li><strong>Restore Purchases:</strong> Reinstall or switch devices using the same Google Play account and tap <em>Restore Purchases</em> on the Pro screen.</li>
                 <li><strong>Refunds:</strong> All refund requests are managed exclusively by Google Play under <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noopener noreferrer">Google Play's refund policy</a>. BoomShare cannot directly issue refunds or override Google Play refund decisions.</li>
